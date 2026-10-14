@@ -13,25 +13,27 @@ public class Juego : MonoBehaviour
     private GameObject txtMarcador1;
     private GameObject pelota;
 
-    public static float velBola = 5.0f, velJugador = 100.0f; 
+    public static float velBola = 5.0f, velBolMax = 20.0f, velJugador = 8.0f; 
     private int signoX, signoY, velocidad = 4 ;
     
     void Start()
     {
+        Application.targetFrameRate = 60;
         txtGameOver.gameObject.SetActive(false);
         audio = GetComponent<AudioSource>();
         pelota = GameObject.Find("pelota");
         txtMarcador1 = GameObject.Find("txtMarcador");
         txtMarcador1.GetComponent<Text>().text = "0 - 0";
 
-        // --- Ajustar velocidad de la pelota según dificultad ---
+        // --- Ajustar velocidad de la pelota y jugadores según dificultad ---
         if (Configuracion.dificultad == 1) {
-            velBola = 4.0f; velocidad = 3;
+            velBola = 4.0f; velocidad = 3; velJugador = 7.0f;
         } else if (Configuracion.dificultad == 2) {
-            velBola = 5.0f; velocidad = 4;
+            velBola = 6.0f; velocidad = 5; velJugador = 9.0f;
         } else if (Configuracion.dificultad == 3) {
-            velBola = 7.0f; velocidad = 6;
+            velBola = 9.0f; velocidad = 8; velJugador = 12.0f;
         }
+        velBolMax = 20.0f;
     
         if(Random.Range(0f, 1f) > 0.5f){
             signoX = 1;

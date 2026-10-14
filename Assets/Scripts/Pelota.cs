@@ -45,10 +45,11 @@ public class Pelota : MonoBehaviour
             compX = Mathf.Cos(alturaColisionIzq);
             compY = Mathf.Sin(alturaColisionIzq);
 
+            float bonoToques = Mathf.Lerp(0f, Juego.velBolMax - Juego.velBola, numToques / 20f);
             if(alturaColisionIzq >= 0){
-                GetComponent<Rigidbody2D>().velocity = new Vector2(compX * Juego.velBola + numToques, compY * (Juego.velBola * -1) - (float)numToques/ 2);
+                GetComponent<Rigidbody2D>().velocity = new Vector2(compX * (Juego.velBola + bonoToques), compY * -(Juego.velBola + bonoToques) * 0.5f);
             }else{
-                GetComponent<Rigidbody2D>().velocity = new Vector2(compX * Juego.velBola + numToques, compY * (Juego.velBola * -1) + (float)numToques/ 2);
+                GetComponent<Rigidbody2D>().velocity = new Vector2(compX * (Juego.velBola + bonoToques), compY * -(Juego.velBola + bonoToques) * 0.5f);
             }
             
         }
@@ -61,10 +62,11 @@ public class Pelota : MonoBehaviour
             compX = Mathf.Cos(alturaColisionDer);
             compY = Mathf.Sin(alturaColisionDer);
 
+            float bonoToquesDer = Mathf.Lerp(0f, Juego.velBolMax - Juego.velBola, numToques / 20f);
             if(alturaColisionDer >= 0){
-                GetComponent<Rigidbody2D>().velocity = new Vector2(compX * (Juego.velBola * -1) - numToques, compY * (Juego.velBola * -1) - (float)numToques/ 2); 
+                GetComponent<Rigidbody2D>().velocity = new Vector2(compX * -(Juego.velBola + bonoToquesDer), compY * -(Juego.velBola + bonoToquesDer) * 0.5f); 
             }else{
-                GetComponent<Rigidbody2D>().velocity = new Vector2(compX * (Juego.velBola * -1) - numToques, compY * (Juego.velBola * -1) + (float)numToques/ 2);
+                GetComponent<Rigidbody2D>().velocity = new Vector2(compX * -(Juego.velBola + bonoToquesDer), compY * -(Juego.velBola + bonoToquesDer) * 0.5f);
             }
         
         }

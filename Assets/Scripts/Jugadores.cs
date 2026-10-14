@@ -25,11 +25,15 @@ public class Jugadores : MonoBehaviour
        }
 
        // --- Movimiento manual del jugador ---
-       if(Keyboard.current[teclaArriba].isPressed && Pelota.numToques < 20){
-            rb2d.MovePosition(rb2d.position + Vector2.up * Time.deltaTime * Juego.velJugador + new Vector2(0,(float)Pelota.numToques/ 100.0f));
+       float velActual = Mathf.Lerp(Juego.velJugador, Juego.velJugador * 2f, Pelota.numToques / 20f);
+       if(Keyboard.current[teclaArriba].isPressed){
+            rb2d.velocity = Vector2.up * velActual;
        }
        else if(Keyboard.current[teclaAbajo].isPressed){
-            rb2d.MovePosition(rb2d.position + Vector2.down * Time.deltaTime * Juego.velJugador - new Vector2(0,(float)Pelota.numToques/ 100.0f));
+            rb2d.velocity = Vector2.down * velActual;
+       }
+       else{
+            rb2d.velocity = Vector2.zero;
        }
     }
 }

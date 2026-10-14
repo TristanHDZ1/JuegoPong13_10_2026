@@ -21,17 +21,19 @@ public class IAComputadora : MonoBehaviour
             if(IAActiva)
             {
                 
-                float velocidadIA = 65.0f; // Media
-                if(Configuracion.dificultad == 1) velocidadIA = 35.0f; // Fácil
-                else if(Configuracion.dificultad == 3) velocidadIA = 95.0f; // Difícil
+                float velBaseIA = 6.0f;
+                if(Configuracion.dificultad == 1) velBaseIA = 4.0f;
+                else if(Configuracion.dificultad == 3) velBaseIA = 9.0f;
 
-                float deltaY = velocidadIA * Time.deltaTime + (float)Pelota.numToques / 200.0f;
+                float velocidadIA = Mathf.Lerp(velBaseIA, Juego.velJugador * 1.5f, Pelota.numToques / 20f);
                 float pelotaY = miPelota.transform.position.y;
 
                 if(pelotaY > rb2d.position.y)
-                    rb2d.MovePosition(rb2d.position + Vector2.up * deltaY);
+                    rb2d.velocity = Vector2.up * velocidadIA;
                 else if(pelotaY < rb2d.position.y)
-                    rb2d.MovePosition(rb2d.position + Vector2.down * deltaY);
+                    rb2d.velocity = Vector2.down * velocidadIA;
+                else
+                    rb2d.velocity = Vector2.zero;
             }
         }
     }
