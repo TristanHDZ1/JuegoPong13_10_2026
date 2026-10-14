@@ -24,7 +24,7 @@ public class Jugadores : MonoBehaviour
             if(!esJugadorDerecho && Configuracion.lado == 2) return;
        }
 
-       // --- Movimiento manual del jugador ---
+       
        float velActual = Mathf.Lerp(Juego.velJugador, Juego.velJugador * 2f, Pelota.numToques / 20f);
        if(Keyboard.current[teclaArriba].isPressed){
             rb2d.velocity = Vector2.up * velActual;

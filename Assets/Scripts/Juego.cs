@@ -25,7 +25,7 @@ public class Juego : MonoBehaviour
         txtMarcador1 = GameObject.Find("txtMarcador");
         txtMarcador1.GetComponent<Text>().text = "0 - 0";
 
-        // --- Ajustar velocidad de la pelota y jugadores según dificultad ---
+        
         if (Configuracion.dificultad == 1) {
             velBola = 4.0f; velocidad = 3; velJugador = 7.0f;
         } else if (Configuracion.dificultad == 2) {

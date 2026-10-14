@@ -3,7 +3,7 @@ using UnityEngine;
 public class IAComputadora : MonoBehaviour
 {
     public GameObject miPelota;
-    public bool esIA_Derecha; // <-- NUEVO: Identifica qué paleta es
+    public bool esIA_Derecha; 
     private Rigidbody2D rb2d;
 
     void Start()

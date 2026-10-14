@@ -5,32 +5,32 @@ using UnityEngine.InputSystem;
 public class Configuracion : MonoBehaviour
 {
     [Header("Subrayados de Modo de Juego")]
-    public GameObject op1; // Arrastra aquí "SenalaOp1"
-    public GameObject op2; // Arrastra aquí "SenalaOp2"
+    public GameObject op1; 
+    public GameObject op2; 
 
     [Header("Elementos de Dificultad")]
-    public GameObject txtDificultad; // Arrastra el texto "PRESIONA: F-> FACIL..." (TxtDificultad)
-    public GameObject sdFacil;       // Arrastra aquí "SDFacil"
-    public GameObject sdMedia;       // Arrastra aquí "SDMedia"
-    public GameObject sdDificil;     // Arrastra aquí "SDDificil"
+    public GameObject txtDificultad; 
+    public GameObject sdFacil;       
+    public GameObject sdMedia;       
+    public GameObject sdDificil;     
 
     [Header("Subrayados de Lado")]
-    public GameObject sLadoIzquierdo; // Arrastra aquí "SLadoIzquierdo"
-    public GameObject sLadoDerecho;   // Arrastra aquí "SLadoDerecho"
+    public GameObject sLadoIzquierdo; 
+    public GameObject sLadoDerecho;   
 
-    // Variables estáticas para leerlas desde la escena "Main"
+   
     public static int tipoJuego = 1;  // 1: VS Computadora, 2: VS Jugador
     public static int dificultad = 2; // 1: Fácil, 2: Media, 3: Difícil (Por defecto Media)
     public static int lado = 1;       // 1: Izquierdo, 2: Derecho
 
     void Awake()
     {
-        // Valores por defecto al cargar la escena
+        
         tipoJuego = 1;
         dificultad = 2; 
         lado = 1;
 
-        // Inicializamos la interfaz
+        
         ActualizarModoJuego();
         ActualizarLado();
     }
@@ -81,24 +81,24 @@ public class Configuracion : MonoBehaviour
             ActualizarLado();
         }
 
-        // --- INICIAR JUEGO ---
+       
         if (Keyboard.current[Key.Space].wasPressedThisFrame)
         {
             SceneManager.LoadScene("Main");
         }
     }
 
-    // Funciones para actualizar visualmente la interfaz de manera limpia
+    
     private void ActualizarModoJuego()
     {
         op1.SetActive(tipoJuego == 1);
         op2.SetActive(tipoJuego == 2);
 
-        // Oculta o muestra el texto principal de dificultad basándose en si es PVE o PVP
+       
         if(txtDificultad != null) 
             txtDificultad.SetActive(tipoJuego == 1);
 
-        // Oculta o actualiza los subrayados de dificultad
+        
         if (tipoJuego == 2)
         {
             sdFacil.SetActive(false);
